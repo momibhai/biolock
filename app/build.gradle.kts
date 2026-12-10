@@ -13,6 +13,12 @@ android {
         targetSdk = 34
         versionCode = 1
         versionName = "1.0.0"
+
+        // Keep only the ABI phones actually use (Tecno Spark 30C and modern phones
+        // are arm64). This drops the x86 emulator libraries and shrinks the APK a lot.
+        ndk {
+            abiFilters += listOf("arm64-v8a", "armeabi-v7a")
+        }
     }
 
     buildFeatures {

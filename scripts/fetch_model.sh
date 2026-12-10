@@ -16,14 +16,18 @@ from huggingface_hub import hf_hub_download
 dest = os.environ["DEST"]
 # (repo_id, filename, repo_type) candidates, best match first.
 # Martlgap mobileNet: ArcFace MobileNet, 112x112 input, (x-127.5)/128 preprocessing.
+# (repo_id, filename, repo_type, revision) — small MobileFaceNet/ArcFace (112x112) first.
 candidates = [
-    ("Martlgap/LiveFaceID", "models/mobileNet.tflite", "space"),
-    ("Warlord-K/FaceRecognition-InterIIT", "model.tflite", "space"),
+    ("Martlgap/LiveFaceID", "models/mobileNet.tflite", "space",
+     "2c271753059c808f28d397547c4d6d00a458f3a9"),
+    ("Martlgap/LiveFaceID", "models/mobileNet.tflite", "space", None),
 ]
 
 def valid(path):
+    # must be a real TFLite and small-ish (a MobileFaceNet is a few MB, not 100+ MB)
     try:
-        if os.path.getsize(path) < 1_000_000:
+        size = os.path.getsize(path)
+        if size < 1_000_000 or size > 40_000_000:
             return False
         with open(path, "rb") as f:
             head = f.read(8)
@@ -31,10 +35,10 @@ def valid(path):
     except Exception:
         return False
 
-for repo_id, filename, repo_type in candidates:
+for repo_id, filename, repo_type, revision in candidates:
     try:
-        print(f">> hf_hub_download {repo_id}:{filename} ({repo_type})", flush=True)
-        p = hf_hub_download(repo_id=repo_id, filename=filename, repo_type=repo_type)
+        print(f">> hf_hub_download {repo_id}:{filename} ({repo_type}, rev={revision})", flush=True)
+        p = hf_hub_download(repo_id=repo_id, filename=filename, repo_type=repo_type, revision=revision)
         if valid(p):
             shutil.copy(p, dest)
             print(f">> OK: {repo_id}/{filename} -> {dest} ({os.path.getsize(dest)} bytes)")

@@ -20,7 +20,7 @@ class FaceNet(context: Context) {
     companion object {
         const val MODEL_FILE = "mobilefacenet.tflite"
         // Same person if cosine similarity is above this. Tunable.
-        const val MATCH_THRESHOLD = 0.62f
+        const val MATCH_THRESHOLD = 0.55f
     }
 
     private val interpreter: Interpreter

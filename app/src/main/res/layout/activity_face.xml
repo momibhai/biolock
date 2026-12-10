@@ -9,29 +9,50 @@
         android:layout_width="match_parent"
         android:layout_height="match_parent" />
 
+    <dev.webmair.biolock.FaceOvalView
+        android:id="@+id/ovalView"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent" />
+
     <TextView
         android:id="@+id/titleView"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_gravity="top"
-        android:background="#99000000"
         android:padding="18dp"
-        android:text="Position your face in the circle"
+        android:text="Face verification"
         android:textColor="@color/white"
         android:textSize="18sp"
         android:textStyle="bold"
         android:gravity="center" />
 
-    <TextView
-        android:id="@+id/hintView"
+    <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_gravity="bottom"
-        android:background="#99000000"
-        android:padding="22dp"
-        android:text="Looking for your face…"
-        android:textColor="@color/white"
-        android:textSize="16sp"
-        android:gravity="center" />
+        android:orientation="vertical"
+        android:background="#CC000000"
+        android:padding="22dp">
+
+        <TextView
+            android:id="@+id/hintView"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Bring your face into the circle"
+            android:textColor="@color/white"
+            android:textSize="19sp"
+            android:textStyle="bold"
+            android:gravity="center" />
+
+        <TextView
+            android:id="@+id/subHintView"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:text="Good light · no glasses · look straight"
+            android:textColor="#CBD5E1"
+            android:textSize="14sp"
+            android:gravity="center" />
+    </LinearLayout>
 
 </FrameLayout>
